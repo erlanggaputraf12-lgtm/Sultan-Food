@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SULTAN FOOD - Lezat & Mengenyangkan</title>
+    <style>
+        /* --- CSS (Desain Website) --- */
+        :root {
+            --primary: #ff6b00; /*-orange*/
+            --dark: #1a1a1a;
+            --light: #f4f4f4;
+            --text: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--dark);
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1569058242567-93de6f36f8e6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: #e65100;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .menu-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        .menu-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto 0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 200px;
+            background-color: #ddd;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 1.5rem;
+        }
+
+        .menu-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .price {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .order-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background-color: var(--dark);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .order-btn:hover {
+            background-color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav { display: none; } /* Untuk simplifikasi diHP bisa sbg contoh */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <header>
+        <div class="logo">Sultan <span style="color:white">Food</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Bagian Utama (Hero) -->
+    <section id="home" class="hero">
+        <h1>RASA SULTAN<br>HARGA RAKYAT</h1>
+        <p>Nasi Goreng, Bakmie & Kwetiau Lezat khas Sultan Food</p>
+        <a href="#menu" class="btn">Lihat Menu</a>
+    </section>
+
+    <!-- Bagian Menu -->
+    <section id="menu" class="menu-section">
+        <h2 class="menu-title">MENU FAVORIT</h2>
+        <div class="menu-grid">
+            
+            <!-- Menu 1: Nasi Goreng -->
+            <div class="menu-card">
+                <img src="Nasi Goreng.jpeg" alt="Nasi Goreng" class="menu-img">
+                <div class="menu-info">
+                    <h3>Nasi Goreng Sultan</h3>
+                    <p class="price">Rp 18.000</p>
+                    <p style="font-size: 0.9rem; color: #666;">Nasi Goreng, Telor, Daging Ayam, Bakso, Sosis</p>
+                    <!-- Link WhatsApp Otomatis -->
+                    <a href="https://wa.me/6287848231870?text=Halo%20Sultan%20Food,%20saya%20mau%20pesan%20Nasi%20Goreng" class="order-btn" target="_blank">Pesan via WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- Menu 2: Bakmie Goreng -->
+            <div class="menu-card">
+                <img src="Mie Goreng.jpeg" alt="Bakmie Goreng" class="menu-img">
+                <div class="menu-info">
+                    <h3>Bakmie Goreng Sultan</h3>
+                    <p class="price">Rp 18.000</p>
+                    <p style="font-size: 0.9rem; color: #666;">Bakmie, Telor, Daging Ayam, Bakso, Sosis, Sawi</p>
+                    <!-- Link WhatsApp Otomatis -->
+                    <a href="https://wa.me/6287848231870?text=Halo%20Sultan%20Food,%20saya%20mau%20pesan%20Bakmie%20Goreng" class="order-btn" target="_blank">Pesan via WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- Menu 3: Kwetiau Goreng -->
+            <div class="menu-card">
+                <img src="Kwetiau.jpeg" alt="Kwetiau Goreng" class="menu-img">
+                <div class="menu-info">
+                    <h3>Kwetiau Goreng</h3>
+                    <p class="price">Rp 18.000</p>
+                    <p style="font-size: 0.9rem; color: #666;">Kwetiau, Telor, Daging Ayam, Bakso, Sosis, Sawi, Toge</p>
+                    <a href="https://wa.me/6287848231870?text=Halo%20Sultan%20Food,%20saya%20mau%20pesan%20Kwetiau%20Goreng" class="order-btn" target="_blank">Pesan via WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- Menu 4: Cap Cay -->
+            <div class="menu-card">
+                <img src="Cap Cay.jpeg" alt="Cap Cay" class="menu-img">
+                <div class="menu-info">
+                    <h3>Cap Cay</h3>
+                    <p class="price">Rp 18.000</p>
+                    <p style="font-size: 0.9rem; color: #666;">Cap Cay, Telor, Daging Ayam, Bakso, Sosis</p>
+                    <a href="https://wa.me/6287848231870?text=Halo%20Sultan%20Food,%20saya%20mau%20pesan%20Cap%20Cay" class="order-btn" target="_blank">Pesan via WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- Menu 5: Nasi Goreng Mawut -->
+            <div class="menu-card">
+                <img src="Nasi Goreng Mawut.jpeg" alt="Nasi Goreng" class="menu-img">
+                <div class="menu-info">
+                    <h3>Nasi Goreng Mawut</h3>
+                    <p class="price">Rp 20.000</p>
+                    <p style="font-size: 0.9rem; color: #666;">Nasi Goreng, Mie, Telor, Daging Ayam, Bakso, Sosis</p>
+                    <!-- Link WhatsApp Otomatis -->
+                    <a href="https://wa.me/6287848231870?text=Halo%20Sultan%20Food,%20saya%20mau%20pesan%20Nasi%20Goreng%20Mawut" class="order-btn" target="_blank">Pesan via WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- Menu 6: Bihun Goreng -->
+            <div class="menu-card">
+                <img src="Bihun Goreng.jpeg" alt="Bihun Goreng" class="menu-img">
+                <div class="menu-info">
+                    <h3>Bihun Goreng Sultan</h3>
+                    <p class="price">Rp 18.000</p>
+                    <p style="font-size: 0.9rem; color: #666;">Bihun, Telor, Daging Ayam, Bakso, Sosis, Sawi</p>
+                    <!-- Link WhatsApp Otomatis -->
+                    <a href="https://wa.me/6287848231870?text=Halo%20Sultan%20Food,%20saya%20mau%20pesan%20Bihun%20Goreng" class="order-btn" target="_blank">Pesan via WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- Menu 7: Fu Yung Hai -->
+            <div class="menu-card">
+                <img src="Fu Yung Hai.jpeg" alt="Fu Yung Hai" class="menu-img">
+                <div class="menu-info">
+                    <h3>Fu Yung Hai</h3>
+                    <p class="price">Rp 25.000</p>
+                    <p style="font-size: 0.9rem; color: #666;">Telor, Campur Wortel dan Cincangan Daging Ayam di Siram Saos Merah, Kacang Polong</p>
+                    <!-- Link WhatsApp Otomatis -->
+                    <a href="https://wa.me/6287848231870?text=Halo%20Sultan%20Food,%20saya%20mau%20pesan%20Fu%20Yung%20Hai" class="order-btn" target="_blank">Pesan via WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- Menu 8: Koloke Sultan -->
+            <div class="menu-card">
+                <img src="Koloke Ayam.jpeg" alt="Koloke Sultan" class="menu-img">
+                <div class="menu-info">
+                    <h3>Koloke Sultan</h3>
+                    <p class="price">Rp 30.000</p>
+                    <p style="font-size: 0.9rem; color: #666;">Ayam diGoreng Tepung di Siram Saos Isi Wortel, Jamur, Kacang Polong</p>
+                    <!-- Link WhatsApp Otomatis -->
+                    <a href="https://wa.me/6287848231870?text=Halo%20Sultan%20Food,%20saya%20mau%20pesan%20Koloke%20Sultan" class="order-btn" target="_blank">Pesan via WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- Menu 9: Ayam Jamur -->
+            <div class="menu-card">
+                <img src="Ayam Jamur.jpeg" alt="Ayam Jamur" class="menu-img">
+                <div class="menu-info">
+                    <h3>Ayam Jamur</h3>
+                    <p class="price">Rp 25.000</p>
+                    <p style="font-size: 0.9rem; color: #666;">Sayuran, Wortel, Kembang Kol, Sawi, Jamur, Daging Ayam, Sosis, Telor, Bakso</p>
+                    <!-- Link WhatsApp Otomatis -->
+                    <a href="https://wa.me/6287848231870?text=Halo%20Sultan%20Food,%20saya%20mau%20pesan%20Ayam%20Jamur" class="order-btn" target="_blank">Pesan via WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- Menu 10: Sapo Tahu -->
+            <div class="menu-card">
+                <img src="Sapo Tahu.jpeg" alt="Sapo Tahu" class="menu-img">
+                <div class="menu-info">
+                    <h3>Sapo Tahu</h3>
+                    <p class="price">Rp 30.000</p>
+                    <p style="font-size: 0.9rem; color: #666;">Tofu Jepang, Telor, Daging Ayam, Sosis, Bakso, Wortel, Sawi, Jamur, Kembang Kol</p>
+                    <!-- Link WhatsApp Otomatis -->
+                    <a href="https://wa.me/6287848231870?text=Halo%20Sultan%20Food,%20saya%20mau%20pesan%20Sapo%20Tahu" class="order-btn" target="_blank">Pesan via WhatsApp</a>
+                </div>
+            </div>
+            
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <h3>SULTAN FOOD</h3>
+        <p>Tersedia setiap hari | Jam Buka: 10.00 - 22.00 WIB</p>
+        <p>Lokasi: Jl. Slamet Riyadi, Blok B No 16, Gumpang, Kartasura, Sukoharjo, Jawa Tengah, Indonesia</p>
+        <p>WhatsApp: 0878-4823-1870</p>
+        <br>
+        <p>&copy; 2023 Sultan Food. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // --- JavaScript (Fungsi Interaktif) ---
+        
+        // Smooth scroll saat klik menu di navigation (opsional jika CSS sudah mendukung)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
